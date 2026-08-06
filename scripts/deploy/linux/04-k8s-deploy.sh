@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# 책임: GitOps Repository에 있는 현재 Manifest를 수동으로 배포한다.
-# 향후 이 kubectl apply 역할은 Argo CD가 대신한다.
+# 梨낆엫: GitOps Repository???덈뒗 ?꾩옱 Manifest瑜??섎룞?쇰줈 諛고룷?쒕떎.
+# ?ν썑 ??kubectl apply ??븷? Argo CD媛 ??좏븳??
 SOURCE_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 INFRA_DIR="${SOURCE_REPO_ROOT}/infra"
 DEFAULT_GITOPS_REPO_DIR="$(cd "${SOURCE_REPO_ROOT}/.." && pwd)/tf-k8s-cd"
@@ -15,16 +15,16 @@ IMAGE_TAG="${IMAGE_TAG:-k8s-auto}"
 required_commands=(terraform aws kubectl python3)
 for command_name in "${required_commands[@]}"; do
   if ! command -v "${command_name}" >/dev/null 2>&1; then
-    echo "[ERROR] 필수 명령을 찾을 수 없습니다: ${command_name}" >&2
+    echo "[ERROR] ?꾩닔 紐낅졊??李얠쓣 ???놁뒿?덈떎: ${command_name}" >&2
     exit 1
   fi
 done
 
 if [[ ! -f "${GITOPS_MANIFEST_TEMPLATE}" ]]; then
-  echo "[ERROR] GitOps Manifest를 찾을 수 없습니다." >&2
+  echo "[ERROR] GitOps Manifest瑜?李얠쓣 ???놁뒿?덈떎." >&2
   echo "        ${GITOPS_MANIFEST_TEMPLATE}" >&2
-  echo "        두 Repository를 같은 상위 폴더에 배치하거나" >&2
-  echo "        GITOPS_REPO_DIR 환경변수를 지정하세요." >&2
+  echo "        ??Repository瑜?媛숈? ?곸쐞 ?대뜑??諛곗튂?섍굅?? >&2
+  echo "        GITOPS_REPO_DIR ?섍꼍蹂?섎? 吏?뺥븯?몄슂." >&2
   exit 1
 fi
 
@@ -47,7 +47,7 @@ kubectl rollout status deployment/web -n "${APP_NAMESPACE}" --timeout=20m
 echo
 kubectl get pods,svc,ingress,hpa,pdb -n "${APP_NAMESPACE}"
 echo
-echo "Kubernetes 수동 배포 완료"
+echo "Kubernetes ?섎룞 諛고룷 ?꾨즺"
 echo "GitOps Repository: ${GITOPS_REPO_DIR}"
 echo "WEB_IMAGE=${WEB_IMAGE}"
 echo "WAS_IMAGE=${WAS_IMAGE}"

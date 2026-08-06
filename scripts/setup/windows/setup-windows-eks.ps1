@@ -1,4 +1,4 @@
-﻿#Requires -RunAsAdministrator
+#Requires -RunAsAdministrator
 <#
 .SYNOPSIS
   Windows 실습 PC에 WSL2 + Ubuntu + Docker Desktop을 설치하고,

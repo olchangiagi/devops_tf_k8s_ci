@@ -38,7 +38,7 @@ def health() -> dict[str, str]:
 @app.get("/api/info")
 def info() -> dict[str, str]:
     return {
-        "message": "WEB Pod에서 WAS Service로 정상 연결되었습니다.",
+        "message": "WEB Pod?먯꽌 WAS Service濡??뺤긽 ?곌껐?섏뿀?듬땲??",
         "was_pod": socket.gethostname(),
         "version": "v3-eks-auto",
     }
@@ -68,7 +68,7 @@ def db_test() -> dict:
                 result = cursor.fetchone()
 
         return {
-            "message": "WAS Pod에서 RDS MySQL로 정상 연결되었습니다.",
+            "message": "WAS Pod?먯꽌 RDS MySQL濡??뺤긽 ?곌껐?섏뿀?듬땲??",
             "was_pod": socket.gethostname(),
             **result,
         }

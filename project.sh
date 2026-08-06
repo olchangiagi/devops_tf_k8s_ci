@@ -7,25 +7,23 @@ COMMAND="${1:-help}"
 
 usage() {
   cat <<'USAGE'
-사용법: ./project.sh <명령> [옵션]
+?ъ슜踰? ./project.sh <紐낅졊> [?듭뀡]
 
-최초 구축/배포
-  deploy                  인프라 생성 → 이미지 Push → Secret → Kubernetes 배포
-  infra                   Terraform 인프라만 생성하고 kubeconfig 연결
-  image                   WEB/WAS 이미지를 빌드하여 ECR Push
-  secret                  RDS 정보를 Kubernetes Secret으로 동기화
-  k8s                     tf-k8s-cd Manifest를 수동 적용
+理쒖큹 援ъ텞/諛고룷
+  deploy                  ?명봽???앹꽦 ???대?吏 Push ??Secret ??Kubernetes 諛고룷
+  infra                   Terraform ?명봽?쇰쭔 ?앹꽦?섍퀬 kubeconfig ?곌껐
+  image                   WEB/WAS ?대?吏瑜?鍮뚮뱶?섏뿬 ECR Push
+  secret                  RDS ?뺣낫瑜?Kubernetes Secret?쇰줈 ?숆린??  k8s                     tf-k8s-cd Manifest瑜??섎룞 ?곸슜
 
-운영
-  status                  EKS 및 애플리케이션 상태 확인
-  destroy                 Kubernetes 리소스와 Terraform 인프라 삭제
+?댁쁺
+  status                  EKS 諛??좏뵆由ъ??댁뀡 ?곹깭 ?뺤씤
+  destroy                 Kubernetes 由ъ냼?ㅼ? Terraform ?명봽????젣
 
 CI
-  ci-setup [OWNER/REPO]   OIDC/IAM 반영 → GitHub 변수 등록 → 로컬 검증
-  ci-validate             Terraform/Docker 로컬 CI 검증만 수행
-  ci-check [OWNER/REPO]   GitHub 변수, IAM Role, ECR, Workflow 연결 확인
+  ci-setup [OWNER/REPO]   OIDC/IAM 諛섏쁺 ??GitHub 蹂???깅줉 ??濡쒖뺄 寃利?  ci-validate             Terraform/Docker 濡쒖뺄 CI 寃利앸쭔 ?섑뻾
+  ci-check [OWNER/REPO]   GitHub 蹂?? IAM Role, ECR, Workflow ?곌껐 ?뺤씤
 
-예시
+?덉떆
   IMAGE_TAG=k8s-auto ./project.sh deploy
   ./project.sh ci-setup GitHub_ID/tf-k8s-ci
   ./project.sh ci-check GitHub_ID/tf-k8s-ci
@@ -69,7 +67,7 @@ case "${COMMAND}" in
     usage
     ;;
   *)
-    echo "[ERROR] 알 수 없는 명령: ${COMMAND}" >&2
+    echo "[ERROR] ?????녿뒗 紐낅졊: ${COMMAND}" >&2
     echo >&2
     usage >&2
     exit 1
