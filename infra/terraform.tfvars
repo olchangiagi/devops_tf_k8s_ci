@@ -4,7 +4,7 @@ environment  = "dev"
 
 kubernetes_version = "1.35"
 
-# 운영 환경에서는 반드시 본인/회사 공인 IP만 허용.1
+# 운영 환경에서는 반드시 본인/회사 공인 IP만 허용.
 cluster_endpoint_public_access_cidrs = ["0.0.0.0/0"]
 
 additional_admin_role_arns = []
