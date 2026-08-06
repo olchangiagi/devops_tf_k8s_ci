@@ -13,13 +13,13 @@ for %%I in ("%~dp0..\..\..") do set "SOURCE_REPO_ROOT=%%~fI"
 set "INFRA_DIR=%SOURCE_REPO_ROOT%\infra"
 
 if not defined GITOPS_REPO_DIR (
-  for %%I in ("%SOURCE_REPO_ROOT%\..\tf-k8s-cd") do set "GITOPS_REPO_DIR=%%~fI"
+  for %%I in ("%SOURCE_REPO_ROOT%\..\devops_tf_k8s_cd") do set "GITOPS_REPO_DIR=%%~fI"
 )
 
 set "K8S_SOURCE_DIR=%GITOPS_REPO_DIR%\k8s"
 set "SOURCE_KUSTOMIZATION=%K8S_SOURCE_DIR%\overlays\dev\kustomization.yaml"
 
-if not defined APP_NAMESPACE set "APP_NAMESPACE=de-ai-25"
+if not defined APP_NAMESPACE set "APP_NAMESPACE=de-ai-08"
 if not defined IMAGE_TAG set "IMAGE_TAG=k8s-auto"
 
 call :require_command terraform
