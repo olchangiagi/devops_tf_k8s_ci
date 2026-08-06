@@ -8,7 +8,7 @@ crash.log
 # Secrets and local configuration
 *.pem
 .env
-# ?꾩떆濡??좎?
+# 임시로 유지
 # infra/terraform.tfvars
 
 # Temporary outputs

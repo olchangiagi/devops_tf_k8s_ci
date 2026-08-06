@@ -16,7 +16,7 @@ if [[ -n "${AWS_REGION}" && -n "${CLUSTER_NAME}" ]] && command -v aws >/dev/null
   aws eks update-kubeconfig --region "${AWS_REGION}" --name "${CLUSTER_NAME}" >/dev/null 2>&1 || true
 fi
 
-# Ingress瑜?癒쇱? ??젣??EKS Auto Mode媛 ALB 愿??由ъ냼?ㅻ? ?뺣━?섎룄濡??쒕떎.
+# Ingress를 먼저 삭제해 EKS Auto Mode가 ALB 관련 리소스를 정리하도록 한다.
 if command -v kubectl >/dev/null 2>&1 && kubectl cluster-info >/dev/null 2>&1; then
   ALB_HOST="$(kubectl get ingress public-alb -n "${APP_NAMESPACE}" \
     -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null || true)"

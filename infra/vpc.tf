@@ -16,7 +16,7 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
-# Public Subnet: ?명꽣??怨듦컻??ALB? NAT Gateway 諛곗튂
+# Public Subnet: 인터넷 공개용 ALB와 NAT Gateway 배치
 resource "aws_subnet" "public" {
   for_each = local.public_subnets
 
@@ -31,7 +31,7 @@ resource "aws_subnet" "public" {
   }
 }
 
-# Application Private Subnet: EKS Auto Mode Node? Pod 諛곗튂
+# Application Private Subnet: EKS Auto Mode Node와 Pod 배치
 resource "aws_subnet" "app" {
   for_each = local.app_subnets
 
@@ -46,7 +46,7 @@ resource "aws_subnet" "app" {
   }
 }
 
-# DB Private Subnet: RDS ?꾩슜?대ŉ ?명꽣??湲곕낯 寃쎈줈瑜?留뚮뱾吏 ?딅뒗??
+# DB Private Subnet: RDS 전용이며 인터넷 기본 경로를 만들지 않는다.
 resource "aws_subnet" "db" {
   for_each = local.db_subnets
 
@@ -72,7 +72,7 @@ resource "aws_eip" "nat" {
   depends_on = [aws_internet_gateway.main]
 }
 
-# AZ蹂?NAT Gateway瑜??ъ슜?섏뿬 Private Node???꾩썐諛붿슫??寃쎈줈瑜?AZ ?⑥쐞濡?遺꾨━?쒕떎.
+# AZ별 NAT Gateway를 사용하여 Private Node의 아웃바운드 경로를 AZ 단위로 분리한다.
 resource "aws_nat_gateway" "main" {
   for_each = aws_subnet.public
 

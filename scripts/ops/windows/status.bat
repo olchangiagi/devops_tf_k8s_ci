@@ -10,13 +10,13 @@ call :terraform_output AWS_REGION aws_region || exit /b 1
 call :terraform_output CLUSTER_NAME cluster_name || exit /b 1
 aws eks update-kubeconfig --region "%AWS_REGION%" --name "%CLUSTER_NAME%" || exit /b 1
 
-echo === EKS Auto Mode 由ъ냼??===
+echo === EKS Auto Mode 리소스 ===
 kubectl get nodepool,nodeclass,nodeclaim,nodes
 echo.
-echo === ?좏뵆由ъ??댁뀡 由ъ냼??===
+echo === 애플리케이션 리소스 ===
 kubectl get pods,svc,ingress,hpa,pdb -n "%APP_NAMESPACE%"
 echo.
-echo === Pod 諛곗튂 ?뺣낫 ===
+echo === Pod 배치 정보 ===
 kubectl get pods -n "%APP_NAMESPACE%" -o wide
 exit /b 0
 
