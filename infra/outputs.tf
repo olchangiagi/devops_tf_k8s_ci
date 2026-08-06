@@ -64,26 +64,26 @@ output "kubeconfig_command" {
 }
 
 output "web_ecr_repository_name" {
-  description = "GitHub Actions 蹂?섏뿉 ?깅줉??WEB ECR Repository ?대쫫"
+  description = "GitHub Actions 변수에 등록할 WEB ECR Repository 이름"
   value       = aws_ecr_repository.web.name
 }
 
 output "was_ecr_repository_name" {
-  description = "GitHub Actions 蹂?섏뿉 ?깅줉??WAS ECR Repository ?대쫫"
+  description = "GitHub Actions 변수에 등록할 WAS ECR Repository 이름"
   value       = aws_ecr_repository.was.name
 }
 
 output "github_actions_ci_role_arn" {
-  description = "GitHub Actions??AWS_ROLE_ARN 蹂?섏뿉 ?깅줉??IAM Role ARN"
+  description = "GitHub Actions의 AWS_ROLE_ARN 변수에 등록할 IAM Role ARN"
   value       = try(aws_iam_role.github_actions_ci[0].arn, null)
 }
 
 output "github_actions_oidc_provider_arn" {
-  description = "GitHub Actions IAM Role???좊ː?섎뒗 OIDC Provider ARN"
+  description = "GitHub Actions IAM Role이 신뢰하는 OIDC Provider ARN"
   value       = var.enable_github_actions_ci ? local.github_actions_oidc_provider_arn : null
 }
 
 output "github_actions_ci_subject" {
-  description = "GitHub Actions IAM Role ?좊ː ?뺤콉?먯꽌 ?덉슜?섎뒗 Repository? Branch subject"
+  description = "GitHub Actions IAM Role 신뢰 정책에서 허용하는 Repository와 Branch subject"
   value       = var.enable_github_actions_ci ? local.github_actions_ci_subject : null
 }

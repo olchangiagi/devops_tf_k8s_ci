@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# 梨낆엫: Secrets Manager??RDS ?묒냽 ?뺣낫瑜?Kubernetes Secret?쇰줈 ?숆린?뷀븳??
-# 鍮꾨?踰덊샇??Git ?먮뒗 Manifest ?뚯씪??湲곕줉?섏? ?딅뒗??
+# 책임: Secrets Manager의 RDS 접속 정보를 Kubernetes Secret으로 동기화한다.
+# 비밀번호는 Git 또는 Manifest 파일에 기록하지 않는다.
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 INFRA_DIR="${PROJECT_ROOT}/infra"
 APP_NAMESPACE="${APP_NAMESPACE:-de-ai-08}"
@@ -10,7 +10,7 @@ APP_NAMESPACE="${APP_NAMESPACE:-de-ai-08}"
 required_commands=(terraform aws kubectl python3)
 for command_name in "${required_commands[@]}"; do
   if ! command -v "${command_name}" >/dev/null 2>&1; then
-    echo "[ERROR] ?꾩닔 紐낅졊??李얠쓣 ???놁뒿?덈떎: ${command_name}" >&2
+    echo "[ERROR] 필수 명령을 찾을 수 없습니다: ${command_name}" >&2
     exit 1
   fi
 done
@@ -46,5 +46,5 @@ kubectl create secret generic rds-secret \
 
 unset DB_USER DB_PASSWORD
 
-echo "RDS Secret ?숆린???꾨즺: ${APP_NAMESPACE}/rds-secret"
-echo "?ㅼ쓬 ?④퀎: ./project.sh k8s"
+echo "RDS Secret 동기화 완료: ${APP_NAMESPACE}/rds-secret"
+echo "다음 단계: ./project.sh k8s"

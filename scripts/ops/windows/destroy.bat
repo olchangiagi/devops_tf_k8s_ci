@@ -18,7 +18,7 @@ if defined AWS_REGION if defined CLUSTER_NAME (
 )
 
 terraform -chdir="%INFRA_DIR%" destroy -auto-approve || exit /b 1
-echo ?꾩껜 ??젣 ?꾨즺
+echo 전체 삭제 완료
 exit /b 0
 
 :terraform_output
