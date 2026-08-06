@@ -22,7 +22,7 @@ resource "aws_db_instance" "mysql" {
   db_name  = var.db_name
   username = var.db_username
 
-  # AWS Secrets Manager가 마스터 비밀번호를 생성하고 관리한다.
+  # AWS Secrets Manager媛 留덉뒪??鍮꾨?踰덊샇瑜??앹꽦?섍퀬 愿由ы븳??
   manage_master_user_password = true
 
   multi_az               = true

@@ -3,7 +3,7 @@ resource "aws_eks_cluster" "main" {
   role_arn = aws_iam_role.eks_cluster.arn
   version  = var.kubernetes_version
 
-  # Auto Mode는 기존 VPC CNI/CoreDNS/kube-proxy Add-on을 직접 부트스트랩하지 않는다.
+  # Auto Mode??湲곗〈 VPC CNI/CoreDNS/kube-proxy Add-on??吏곸젒 遺?몄뒪?몃옪?섏? ?딅뒗??
   bootstrap_self_managed_addons = false
 
   access_config {
@@ -11,7 +11,7 @@ resource "aws_eks_cluster" "main" {
     bootstrap_cluster_creator_admin_permissions = true
   }
 
-  # AWS 관리형 Karpenter 기반 NodePool을 사용한다.
+  # AWS 愿由ы삎 Karpenter 湲곕컲 NodePool???ъ슜?쒕떎.
   compute_config {
     enabled       = true
     node_pools    = ["general-purpose", "system"]
@@ -21,13 +21,13 @@ resource "aws_eks_cluster" "main" {
   kubernetes_network_config {
     service_ipv4_cidr = "172.20.0.0/16"
 
-    # AWS Load Balancer Controller를 직접 설치하지 않고 Auto Mode가 ALB/NLB를 관리한다.
+    # AWS Load Balancer Controller瑜?吏곸젒 ?ㅼ튂?섏? ?딄퀬 Auto Mode媛 ALB/NLB瑜?愿由ы븳??
     elastic_load_balancing {
       enabled = true
     }
   }
 
-  # EBS CSI Driver를 직접 설치하지 않고 Auto Mode의 블록 스토리지 기능을 사용한다.
+  # EBS CSI Driver瑜?吏곸젒 ?ㅼ튂?섏? ?딄퀬 Auto Mode??釉붾줉 ?ㅽ넗由ъ? 湲곕뒫???ъ슜?쒕떎.
   storage_config {
     block_storage {
       enabled = true
@@ -35,7 +35,7 @@ resource "aws_eks_cluster" "main" {
   }
 
   vpc_config {
-    # EKS Control Plane ENI와 기본 Auto Mode NodeClass는 Private App Subnet을 사용한다.
+    # EKS Control Plane ENI? 湲곕낯 Auto Mode NodeClass??Private App Subnet???ъ슜?쒕떎.
     subnet_ids = values(aws_subnet.app)[*].id
 
     endpoint_private_access = true
@@ -63,7 +63,7 @@ resource "aws_eks_cluster" "main" {
   ]
 }
 
-# HPA가 CPU/메모리 지표를 사용할 수 있도록 Metrics Server 커뮤니티 Add-on만 추가한다.
+# HPA媛 CPU/硫붾え由?吏?쒕? ?ъ슜?????덈룄濡?Metrics Server 而ㅻ??덊떚 Add-on留?異붽??쒕떎.
 resource "aws_eks_addon" "metrics_server" {
   cluster_name = aws_eks_cluster.main.name
   addon_name   = "metrics-server"

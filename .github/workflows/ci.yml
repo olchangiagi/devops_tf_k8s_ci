@@ -17,7 +17,7 @@ on:
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
-# 같은 Branch에서 CI가 중복 실행되면 이전 실행을 취소한다.
+# 媛숈? Branch?먯꽌 CI媛 以묐났 ?ㅽ뻾?섎㈃ ?댁쟾 ?ㅽ뻾??痍⑥냼?쒕떎.
 concurrency:
   group: application-ci-${{ github.ref }}
   cancel-in-progress: true
@@ -46,7 +46,7 @@ jobs:
     name: Build and push ${{ matrix.app }}
     needs: validate
 
-    # Pull Request는 검증까지만 수행하고 ECR에는 Push하지 않는다.
+    # Pull Request??寃利앷퉴吏留??섑뻾?섍퀬 ECR?먮뒗 Push?섏? ?딅뒗??
     if: github.event_name != 'pull_request'
 
     runs-on: ubuntu-latest
@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           for variable_name in AWS_REGION AWS_ROLE_ARN ECR_WEB_REPOSITORY ECR_WAS_REPOSITORY; do
             if [ -z "${!variable_name:-}" ]; then
-              echo "[ERROR] GitHub Repository variable가 없습니다: ${variable_name}" >&2
+              echo "[ERROR] GitHub Repository variable媛 ?놁뒿?덈떎: ${variable_name}" >&2
               exit 1
             fi
           done
@@ -105,7 +105,7 @@ jobs:
             web) REPOSITORY="$ECR_WEB_REPOSITORY" ;;
             was) REPOSITORY="$ECR_WAS_REPOSITORY" ;;
             *)
-              echo "[ERROR] 지원하지 않는 앱입니다: $APP_NAME" >&2
+              echo "[ERROR] 吏?먰븯吏 ?딅뒗 ?깆엯?덈떎: $APP_NAME" >&2
               exit 1
               ;;
           esac
@@ -162,7 +162,7 @@ jobs:
       - name: Write job summary
         run: |
           {
-            echo "## ${{ matrix.app }} CI 완료"
+            echo "## ${{ matrix.app }} CI ?꾨즺"
             echo
             echo "- Commit: \`${{ github.sha }}\`"
             echo "- Image: \`${{ steps.image.outputs.sha_image }}\`"
@@ -202,7 +202,7 @@ jobs:
             ECR_WAS_REPOSITORY
           do
             if [ -z "${!variable_name:-}" ]; then
-              echo "[ERROR] CD 연결 설정이 없습니다: ${variable_name}" >&2
+              echo "[ERROR] CD ?곌껐 ?ㅼ젙???놁뒿?덈떎: ${variable_name}" >&2
               exit 1
             fi
           done
@@ -271,7 +271,7 @@ jobs:
           git add k8s/overlays/dev/kustomization.yaml
 
           if git diff --cached --quiet; then
-            echo "CD Manifest에 변경 사항이 없습니다."
+            echo "CD Manifest??蹂寃??ы빆???놁뒿?덈떎."
             exit 0
           fi
 
@@ -281,10 +281,10 @@ jobs:
       - name: Write CD summary
         run: |
           {
-            echo "## CD 저장소 갱신 완료"
+            echo "## CD ??μ냼 媛깆떊 ?꾨즺"
             echo
             echo "- CD repository: \`${{ vars.CD_REPOSITORY }}\`"
             echo "- Image tag: \`${GITHUB_SHA::12}\`"
-            echo "- Argo CD가 main Branch 변경을 감지해 자동 배포합니다."
+            echo "- Argo CD媛 main Branch 蹂寃쎌쓣 媛먯????먮룞 諛고룷?⑸땲??"
           } >> "${GITHUB_STEP_SUMMARY}"
 
